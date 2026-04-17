@@ -1,4 +1,4 @@
-const CACHE_NAME = "asper-halo-simulator-v9";
+const CACHE_NAME = "asper-halo-simulator-v10";
 
 self.addEventListener("message", (event) => {
   if (event.data === "SKIP_WAITING") self.skipWaiting();

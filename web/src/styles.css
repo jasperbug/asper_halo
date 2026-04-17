@@ -368,15 +368,19 @@ body[data-view="result"]  .view-capture { display: none; }
 }
 
 .r-hero {
+  flex: 0 0 auto;
   margin: 6px 16px 14px;
   border-radius: 16px;
   aspect-ratio: 16 / 10;
+  min-height: 180px;
   overflow: hidden;
   background: #dce2e6;
   position: relative;
 }
 
 .r-hero img {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;

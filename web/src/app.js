@@ -11,7 +11,7 @@ import {
   onLocaleChange,
   setLocale,
   t
-} from "/src/i18n.js?v=9";
+} from "/src/i18n.js?v=10";
 
 const sampleIds = ["clear_path", "low_quality", "butterfly_like", "polymer_disc"];
 const sampleImages = {
@@ -471,7 +471,12 @@ function renderResult(result) {
 
   const validation = validateInferenceResult(result);
 
-  els.resultHeroImg.src = els.previewImage.src;
+  const heroSrc =
+    state.imageDataUrl ||
+    (state.selectedSample && sampleImages[state.selectedSample]) ||
+    els.previewImage?.src ||
+    "";
+  if (heroSrc) els.resultHeroImg.src = heroSrc;
 
   els.riskBand.dataset.risk = result.risk_level;
   els.riskTitle.textContent = t(`risk.${result.risk_level}`);
