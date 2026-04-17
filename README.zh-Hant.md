@@ -55,6 +55,8 @@ npm run benchmark:fixtures
 
 批次評估讀取 `tests/fixtures/manifest.json`。正向 (類地雷渲染) fixture **不可** 被判成 `CLEAR`。
 
+目前簡短跑分摘要見 [`docs/model-benchmark-summary.md`](./docs/model-benchmark-summary.md)。
+
 ## Android 骨架
 
 `android/` 資料夾內為 Kotlin + Compose + CameraX 骨架,具備三層可替換引擎:

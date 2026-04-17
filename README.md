@@ -55,6 +55,8 @@ npm run benchmark:fixtures
 
 The benchmark uses `tests/fixtures/manifest.json`. Positive landmine-like render fixtures must not be predicted as `CLEAR`.
 
+See [`docs/model-benchmark-summary.md`](./docs/model-benchmark-summary.md) for the current lightweight benchmark summary.
+
 ## Android Scaffold
 
 The `android/` folder contains a Kotlin + Compose + CameraX scaffold with the same engine layers:
