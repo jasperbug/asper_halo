@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#0b0d10" />
+    <title>ASPER HALO</title>
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="stylesheet" href="/src/styles.css?v=9" />
+  </head>
+  <body data-view="capture">
+    <!-- ========== 拍攝頁 ========== -->
+    <section class="view view-capture" id="viewCapture">
+      <header class="capture-top">
+        <button type="button" class="chip-btn" id="modeChip" aria-haspopup="dialog" aria-controls="settingsDrawer">
+          <span class="chip-dot"></span><span id="modeChipLabel">dev_server</span>
+        </button>
+        <button type="button" class="icon-btn" id="settingsBtn" data-i18n-aria="capture.settings.aria" aria-label="Developer settings">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/></svg>
+        </button>
+      </header>
+
+      <div class="viewfinder-wrap">
+        <img id="previewImage" alt="" src="/assets/scene-clear.svg" />
+        <video id="cameraPreview" playsinline muted hidden></video>
+        <canvas id="captureCanvas" hidden></canvas>
+        <div class="viewfinder-guide" aria-hidden="true"></div>
+        <div class="viewfinder-overlay">
+          <p class="vf-title" id="vfTitle" data-i18n="app.title">本機地雷風險訓練模擬器</p>
+          <p class="vf-hint" id="vfHint" data-i18n="app.hint.default">選樣本或上傳圖片,保持 30cm 以上距離</p>
+        </div>
+        <div class="vf-loading" id="vfLoading" hidden>
+          <div class="spinner"></div>
+          <p id="vfLoadingText" data-i18n="app.loading.generic">分析中...</p>
+        </div>
+      </div>
+
+      <div class="capture-bar">
+        <button type="button" class="side-btn" id="uploadButton">
+          <span class="side-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          </span>
+          <span data-i18n="capture.upload">上傳</span>
+        </button>
+
+        <button type="button" class="shutter" id="shutterButton" data-i18n-aria="capture.shutter.aria" aria-label="Analyze photo">
+          <span class="shutter-inner"></span>
+        </button>
+
+        <button type="button" class="side-btn" id="samplesButton" aria-haspopup="dialog" aria-controls="samplesDrawer">
+          <span class="side-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2v7.31"/><path d="M14 9.3V1.99"/><path d="M8.5 2h7"/><path d="M14 9.3a6 6 0 1 1-4 0"/></svg>
+          </span>
+          <span data-i18n="capture.samples">樣本</span>
+        </button>
+
+        <input id="imageInput" type="file" accept="image/*" capture="environment" hidden />
+      </div>
+
+      <div class="capture-sub">
+        <button type="button" class="ghost-chip" id="cameraButton">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+          <span data-i18n="capture.camera">開啟相機</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ========== 結果頁 ========== -->
+    <section class="view view-result" id="viewResult" aria-live="polite">
+      <header class="r-header">
+        <button type="button" class="r-back" id="resultBackBtn" data-i18n-aria="result.back.aria" aria-label="Back">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>
+        </button>
+        <div class="r-breadcrumb">
+          <span data-i18n="result.breadcrumb.capture">擷取</span> ·
+          <span data-i18n="result.breadcrumb.analyze">分析</span> ·
+          <b data-i18n="result.breadcrumb.result">結果</b>
+        </div>
+        <button type="button" class="r-back" id="resultMenuBtn" data-i18n-aria="result.menu.aria" aria-label="Menu">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></svg>
+        </button>
+      </header>
+
+      <div class="r-hero">
+        <img id="resultHeroImg" alt="" />
+      </div>
+
+      <div class="risk-band" id="riskBand" data-risk="UNCERTAIN">
+        <div class="risk-band-text">
+          <div class="risk-label" data-i18n="result.riskLabel">RISK LEVEL</div>
+          <div class="risk-title" id="riskTitle" data-i18n="result.waiting">等待分析</div>
+          <div class="risk-sub" id="riskSub">—</div>
+        </div>
+        <div class="confidence-ring" id="confidenceRing">
+          <svg width="62" height="62" viewBox="0 0 62 62">
+            <circle cx="31" cy="31" r="26" fill="none" stroke="rgba(255,255,255,0.25)" stroke-width="6"/>
+            <circle id="confRingProgress" cx="31" cy="31" r="26" fill="none" stroke="#fff" stroke-width="6"
+                    stroke-linecap="round" stroke-dasharray="163.36" stroke-dashoffset="163.36"
+                    style="transform: rotate(-90deg); transform-origin: 31px 31px; transition: stroke-dashoffset 300ms ease;"/>
+          </svg>
+          <div class="pct" id="confPct">—</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-label" data-i18n="result.card.evidence">Evidence · 可見依據</div>
+        <div class="chips" id="evidenceChips"><span class="chip">—</span></div>
+      </div>
+
+      <div class="card">
+        <div class="card-label" data-i18n="result.card.action">Recommended action · 建議動作</div>
+        <div class="action" id="actionCard">
+          <div class="action-icon" id="actionIcon">!</div>
+          <div class="action-text" id="actionText">—</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-label" data-i18n="result.card.explanation">AI 說明</div>
+        <div class="explanation" id="explanationText">—</div>
+      </div>
+
+      <div class="card card-meta">
+        <div class="meta-row"><span data-i18n="result.meta.model">推論來源</span><span id="modelMeta">—</span></div>
+        <div class="meta-row"><span data-i18n="result.meta.pattern">疑似樣態</span><span id="patternMeta">—</span></div>
+        <div class="meta-row"><span data-i18n="result.meta.latency">延遲</span><span id="latencyMeta">—</span></div>
+      </div>
+
+      <p class="disclaimer" id="disclaimerText" data-i18n="result.disclaimer.default">此工具是訓練展示,不是實地排雷系統。</p>
+
+      <div class="cta-bar">
+        <button type="button" class="btn ghost" id="analyzeAgainBtn" data-i18n="result.cta.again">重新分析</button>
+        <button type="button" class="btn primary" id="saveReportBtn" data-i18n="result.cta.save">存入報告</button>
+      </div>
+    </section>
+
+    <!-- ========== 開發選項 drawer ========== -->
+    <div class="drawer" id="settingsDrawer" hidden role="dialog" aria-labelledby="settingsTitle">
+      <div class="drawer-backdrop" data-close-drawer></div>
+      <div class="drawer-sheet">
+        <div class="drawer-handle" aria-hidden="true"></div>
+        <div class="drawer-header">
+          <h3 id="settingsTitle" data-i18n="settings.title">開發選項</h3>
+          <button type="button" class="icon-btn light" data-close-drawer data-i18n-aria="drawer.close.aria" aria-label="Close">✕</button>
+        </div>
+
+        <div class="field">
+          <span data-i18n="settings.language">語言 · Language</span>
+          <div class="lang-toggle" role="radiogroup" id="langToggle" aria-label="Language">
+            <button type="button" class="lang-btn" data-lang="zh-Hant" role="radio" aria-checked="true">中文</button>
+            <button type="button" class="lang-btn" data-lang="en" role="radio" aria-checked="false">English</button>
+          </div>
+        </div>
+
+        <label class="field">
+          <span data-i18n="settings.mode">推論模式</span>
+          <select id="modeSelect">
+            <option value="dev_server" data-i18n="settings.mode.dev_server" selected>dev_server · Gemma 4 E4B</option>
+            <option value="fixture" data-i18n="settings.mode.fixture">fixture · 固定假資料</option>
+            <option value="rule_mock" data-i18n="settings.mode.rule_mock">rule_mock · 規則假資料</option>
+          </select>
+        </label>
+
+        <label class="field">
+          <span data-i18n="settings.endpoint">Dev server endpoint</span>
+          <input id="endpointInput" type="url" value="http://127.0.0.1:5173/analyze" />
+        </label>
+
+        <div class="field-group-title" data-i18n="settings.ruleMock.title">RULE MOCK 輸入</div>
+        <div class="drawer-grid">
+          <label class="field compact">
+            <span data-i18n="settings.scene">場景</span>
+            <select id="sceneSelect">
+              <option value="clear_path" data-i18n="settings.scene.clear_path">清楚地表</option>
+              <option value="butterfly_like" data-i18n="settings.scene.butterfly_like">翼狀可疑物</option>
+              <option value="polymer_disc" data-i18n="settings.scene.polymer_disc">盤狀可疑物</option>
+              <option value="low_quality" data-i18n="settings.scene.low_quality">低品質影像</option>
+            </select>
+          </label>
+          <label class="field compact">
+            <span data-i18n="settings.quality">影像品質</span>
+            <select id="qualitySelect">
+              <option value="good" data-i18n="settings.quality.good">清楚</option>
+              <option value="poor" data-i18n="settings.quality.poor">模糊/遮蔽</option>
+            </select>
+          </label>
+          <label class="field compact">
+            <span data-i18n="settings.shape">可疑形狀</span>
+            <select id="shapeSelect">
+              <option value="none" data-i18n="settings.shape.none">沒有明顯可疑形狀</option>
+              <option value="butterfly_like" data-i18n="settings.shape.butterfly_like">翼狀</option>
+              <option value="star_like" data-i18n="settings.shape.star_like">星狀</option>
+              <option value="polymer_disc_like" data-i18n="settings.shape.polymer_disc_like">聚合物盤狀</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="button-row">
+          <button type="button" class="btn ghost" id="invalidButton" data-i18n="settings.invalidJson">注入壞 JSON</button>
+          <button type="button" class="btn ghost" id="runBenchmarkButton" data-i18n="settings.benchmark">跑 fixture 批次評估</button>
+        </div>
+
+        <div class="benchmark-area" id="benchmarkArea" hidden>
+          <div class="benchmark-summary" id="benchmarkSummary" data-i18n="settings.benchmark.waiting">尚未執行。</div>
+          <div class="benchmark-table-wrap">
+            <table class="benchmark-table">
+              <thead>
+                <tr>
+                  <th data-i18n="settings.benchmark.th.sample">樣本</th>
+                  <th data-i18n="settings.benchmark.th.expected">預期</th>
+                  <th data-i18n="settings.benchmark.th.result">結果</th>
+                  <th data-i18n="settings.benchmark.th.status">狀態</th>
+                </tr>
+              </thead>
+              <tbody id="benchmarkBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ========== 樣本 drawer ========== -->
+    <div class="drawer" id="samplesDrawer" hidden role="dialog" aria-labelledby="samplesTitle">
+      <div class="drawer-backdrop" data-close-drawer></div>
+      <div class="drawer-sheet">
+        <div class="drawer-handle" aria-hidden="true"></div>
+        <div class="drawer-header">
+          <h3 id="samplesTitle" data-i18n="samples.title">訓練樣本</h3>
+          <button type="button" class="icon-btn light" data-close-drawer data-i18n-aria="drawer.close.aria" aria-label="Close">✕</button>
+        </div>
+        <p class="drawer-sub" data-i18n="samples.sub">抽象、非功能性視覺樣態,只用於 UI 與 schema 模擬。</p>
+        <div class="sample-grid" id="sampleStrip"></div>
+      </div>
+    </div>
+
+    <!-- ========== 報告 drawer ========== -->
+    <div class="drawer" id="reportDrawer" hidden role="dialog" aria-labelledby="reportTitle">
+      <div class="drawer-backdrop" data-close-drawer></div>
+      <div class="drawer-sheet">
+        <div class="drawer-handle" aria-hidden="true"></div>
+        <div class="drawer-header">
+          <h3 id="reportTitle" data-i18n="report.title">Demo report</h3>
+          <button type="button" class="icon-btn light" data-close-drawer data-i18n-aria="drawer.close.aria" aria-label="Close">✕</button>
+        </div>
+        <p class="drawer-sub" id="historySummary" data-i18n="report.empty">尚無分析紀錄。</p>
+        <textarea id="reportText" readonly spellcheck="false"></textarea>
+        <div class="button-row">
+          <button type="button" class="btn ghost" id="copyReportButton" data-i18n="report.copy">複製報告</button>
+          <button type="button" class="btn primary" id="downloadReportButton" data-i18n="report.download">下載 JSON</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Toast -->
+    <div class="toast" id="toast" hidden></div>
+
+    <script type="module" src="/src/app.js?v=9"></script>
+  </body>
+</html>

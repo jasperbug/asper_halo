@@ -1,0 +1,18 @@
+{
+  "name": "asper-halo-simulator",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Local ASPER HALO Web/PWA simulator and Android scaffold for Gemma 4 landmine-risk training demos.",
+  "scripts": {
+    "gemma": "mkdir -p /tmp/asper-halo-media && /opt/homebrew/bin/llama-server -hf ggml-org/gemma-4-E4B-it-GGUF:Q4_K_M --host 0.0.0.0 --port 8080 -ngl 99 -c 4096 --reasoning off --reasoning-budget 0 --media-path /tmp/asper-halo-media",
+    "dev": "node tools/dev-server.mjs",
+    "test": "node tests/schema.test.mjs && node tests/fixture-manifest.test.mjs && node tests/training-data.test.mjs && node tests/few-shot-retrieval.test.mjs",
+    "benchmark:fixtures": "node tools/run-fixture-benchmark.mjs",
+    "prepare:fixtures": "node tools/prepare-fixture-images.mjs",
+    "build:training": "node tools/build-training-jsonl.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

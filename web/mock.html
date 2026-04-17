@@ -1,0 +1,569 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>ASPER HALO · UI Mock v1</title>
+    <style>
+      :root {
+        --bg-canvas: #0f1115;
+        --panel: #ffffff;
+        --ink: #13171c;
+        --ink-dim: #5a636e;
+        --line: #e5e8ec;
+        --brand: #0f766e;
+        --brand-deep: #134e48;
+        --risk-clear: #16a34a;
+        --risk-uncertain: #ca8a04;
+        --risk-suspect: #ea580c;
+        --risk-high: #dc2626;
+      }
+      * { box-sizing: border-box; margin: 0; padding: 0; -webkit-font-smoothing: antialiased; }
+      html, body {
+        background: var(--bg-canvas);
+        color: #fff;
+        font-family: -apple-system, "Noto Sans TC", "PingFang TC", system-ui, sans-serif;
+      }
+      .stage {
+        min-height: 100vh;
+        padding: 48px 24px 64px;
+      }
+      .stage-header {
+        max-width: 1400px;
+        margin: 0 auto 40px;
+      }
+      .stage-eyebrow {
+        font-size: 12px;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        color: #7a8591;
+        margin-bottom: 8px;
+      }
+      .stage-title {
+        font-size: 28px;
+        font-weight: 700;
+        letter-spacing: -0.01em;
+        margin-bottom: 8px;
+      }
+      .stage-sub {
+        color: #9aa4b0;
+        font-size: 14px;
+      }
+      .frames {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(320px, 360px));
+        gap: 28px;
+        justify-content: center;
+        align-items: start;
+      }
+      .frame-label {
+        font-size: 13px;
+        color: #9aa4b0;
+        text-align: center;
+        margin-bottom: 10px;
+        letter-spacing: 0.02em;
+      }
+      .phone {
+        width: 100%;
+        aspect-ratio: 412 / 915;
+        background: var(--panel);
+        border-radius: 38px;
+        border: 1px solid #2a2f37;
+        overflow: hidden;
+        position: relative;
+        box-shadow: 0 20px 48px rgba(0,0,0,0.4);
+        color: var(--ink);
+      }
+      .phone-notch {
+        position: absolute;
+        top: 14px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 104px;
+        height: 28px;
+        background: #0b0d10;
+        border-radius: 16px;
+        z-index: 20;
+      }
+      .statusbar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 18px 22px 4px;
+        font-size: 13px;
+        font-weight: 600;
+        font-variant-numeric: tabular-nums;
+      }
+
+      /* ========== 拍攝頁 ========== */
+      .capture {
+        position: relative;
+        height: 100%;
+        background: #0b0d10;
+        color: #fff;
+        display: flex;
+        flex-direction: column;
+      }
+      .capture .viewfinder {
+        flex: 1;
+        background:
+          radial-gradient(circle at 50% 45%, rgba(255,255,255,0.06) 0%, transparent 60%),
+          linear-gradient(180deg, #1a2b24 0%, #0d1612 100%);
+        position: relative;
+        overflow: hidden;
+      }
+      .capture .viewfinder::before {
+        content: "";
+        position: absolute;
+        top: 20%; left: 15%; right: 15%; bottom: 20%;
+        border: 1.5px solid rgba(255,255,255,0.28);
+        border-radius: 18px;
+      }
+      .capture .viewfinder::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background:
+          linear-gradient(180deg, transparent 40%, rgba(0,0,0,0.35) 100%);
+      }
+      .capture .vf-hint {
+        position: absolute;
+        bottom: 20px;
+        left: 0; right: 0;
+        text-align: center;
+        color: rgba(255,255,255,0.75);
+        font-size: 13px;
+        z-index: 2;
+      }
+      .capture .top-actions {
+        position: absolute;
+        top: 52px;
+        left: 0; right: 0;
+        display: flex;
+        justify-content: space-between;
+        padding: 0 20px;
+        z-index: 10;
+      }
+      .chip-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        height: 34px;
+        padding: 0 12px;
+        border-radius: 999px;
+        background: rgba(255,255,255,0.14);
+        backdrop-filter: blur(14px);
+        color: #fff;
+        font-size: 12px;
+        font-weight: 500;
+        border: 0;
+      }
+      .icon-btn {
+        width: 38px;
+        height: 38px;
+        border-radius: 50%;
+        background: rgba(255,255,255,0.14);
+        backdrop-filter: blur(14px);
+        display: grid;
+        place-items: center;
+        border: 0;
+      }
+      .capture-bar {
+        padding: 18px 28px 28px;
+        background: #0b0d10;
+        display: grid;
+        grid-template-columns: 1fr auto 1fr;
+        align-items: center;
+        gap: 20px;
+      }
+      .capture-side-btn {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 4px;
+        color: rgba(255,255,255,0.8);
+        font-size: 11px;
+      }
+      .capture-side-btn .side-icon {
+        width: 42px; height: 42px;
+        border-radius: 12px;
+        background: rgba(255,255,255,0.08);
+        display: grid; place-items: center;
+      }
+      .shutter {
+        width: 78px; height: 78px;
+        border-radius: 50%;
+        background: #fff;
+        border: 4px solid rgba(255,255,255,0.3);
+        box-shadow: 0 0 0 4px rgba(255,255,255,0.15);
+      }
+
+      /* ========== 結果頁 (通用) ========== */
+      .result {
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        background: #fafbfc;
+      }
+      .r-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 48px 18px 12px;
+      }
+      .r-back {
+        width: 36px; height: 36px;
+        border-radius: 50%;
+        background: #fff;
+        border: 1px solid var(--line);
+        display: grid; place-items: center;
+        color: var(--ink);
+      }
+      .r-breadcrumb {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        font-size: 11px;
+        color: var(--ink-dim);
+        font-weight: 500;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+      .r-breadcrumb b { color: var(--ink); }
+      .r-hero {
+        margin: 6px 16px 14px;
+        border-radius: 16px;
+        aspect-ratio: 16 / 10;
+        background: linear-gradient(135deg, #d6c6a5 0%, #8f9d78 60%, #4a5a3f 100%);
+        position: relative;
+        overflow: hidden;
+      }
+      .r-hero-dot {
+        position: absolute;
+        width: 28%;
+        aspect-ratio: 1;
+        top: 38%; left: 48%;
+        transform: translate(-50%, -50%);
+        border-radius: 50%;
+        background: radial-gradient(circle at 40% 40%, #1f2a1a 0%, #0c130a 70%);
+        box-shadow: 0 0 0 3px rgba(255,255,255,0.2);
+      }
+      .risk-band {
+        margin: 0 16px 14px;
+        border-radius: 16px;
+        padding: 18px 20px;
+        color: #fff;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+      }
+      .risk-band.clear    { background: linear-gradient(135deg, #16a34a 0%, #0d8a3c 100%); }
+      .risk-band.suspect  { background: linear-gradient(135deg, #ea580c 0%, #b84709 100%); }
+      .risk-band.high     { background: linear-gradient(135deg, #dc2626 0%, #991b1b 100%); }
+      .risk-label {
+        font-size: 11px;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        opacity: 0.8;
+      }
+      .risk-title {
+        font-size: 22px;
+        font-weight: 700;
+        letter-spacing: 0.02em;
+        margin-top: 4px;
+      }
+      .risk-sub {
+        font-size: 12px;
+        opacity: 0.85;
+        margin-top: 4px;
+      }
+      .confidence-ring {
+        position: relative;
+        width: 62px; height: 62px;
+        flex-shrink: 0;
+      }
+      .confidence-ring svg { transform: rotate(-90deg); }
+      .confidence-ring .pct {
+        position: absolute;
+        inset: 0;
+        display: grid; place-items: center;
+        font-size: 16px;
+        font-weight: 700;
+      }
+      .card {
+        margin: 0 16px 12px;
+        background: #fff;
+        border-radius: 14px;
+        border: 1px solid var(--line);
+        padding: 14px 16px;
+      }
+      .card-label {
+        font-size: 11px;
+        font-weight: 600;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--ink-dim);
+        margin-bottom: 10px;
+      }
+      .chips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+      }
+      .chip {
+        padding: 5px 10px;
+        border-radius: 999px;
+        background: #f1f3f6;
+        font-size: 12px;
+        color: var(--ink);
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+      }
+      .chip .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--risk-suspect); }
+      .action {
+        display: flex;
+        align-items: flex-start;
+        gap: 12px;
+      }
+      .action-icon {
+        width: 34px; height: 34px;
+        border-radius: 10px;
+        flex-shrink: 0;
+        display: grid; place-items: center;
+        font-size: 18px;
+        background: #fff4ec;
+        color: var(--risk-suspect);
+      }
+      .action.high .action-icon { background: #fde8e8; color: var(--risk-high); }
+      .action.clear .action-icon { background: #e6f7ec; color: var(--risk-clear); }
+      .action-text {
+        font-size: 14px;
+        line-height: 1.55;
+        color: var(--ink);
+      }
+      .explanation {
+        font-size: 13px;
+        line-height: 1.6;
+        color: #2d3540;
+      }
+      .disclaimer {
+        font-size: 11px;
+        color: var(--ink-dim);
+        line-height: 1.5;
+        padding: 0 20px 14px;
+      }
+      .cta-bar {
+        margin-top: auto;
+        padding: 12px 16px calc(12px + env(safe-area-inset-bottom, 10px));
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+        background: #fafbfc;
+        border-top: 1px solid var(--line);
+      }
+      .btn {
+        height: 48px;
+        border-radius: 14px;
+        font-size: 15px;
+        font-weight: 600;
+        border: 0;
+        cursor: pointer;
+      }
+      .btn.primary {
+        background: var(--ink);
+        color: #fff;
+      }
+      .btn.ghost {
+        background: #fff;
+        color: var(--ink);
+        border: 1px solid var(--line);
+      }
+
+      .legend {
+        max-width: 1400px;
+        margin: 48px auto 0;
+        display: flex;
+        gap: 16px;
+        flex-wrap: wrap;
+        font-size: 12px;
+        color: #9aa4b0;
+      }
+      .legend b { color: #fff; font-weight: 600; }
+    </style>
+  </head>
+  <body>
+    <main class="stage">
+      <header class="stage-header">
+        <div class="stage-eyebrow">ASPER HALO · UI Mock v1</div>
+        <h1 class="stage-title">派系 A + C 混搭:沉浸拍攝頁 + 臨床結果頁</h1>
+        <p class="stage-sub">純文字輸出 (risk_level / confidence / evidence / 建議 / 限制),無影像框選。三張分別示意 Capture → HIGH_RISK → CLEAR。</p>
+      </header>
+
+      <section class="frames">
+        <!-- ========== 拍攝頁 ========== -->
+        <div>
+          <div class="frame-label">① 拍攝頁 · 全螢幕 viewfinder</div>
+          <div class="phone">
+            <div class="phone-notch"></div>
+            <div class="capture">
+              <div class="viewfinder">
+                <div class="top-actions">
+                  <button class="chip-btn">
+                    <span>●</span> dev_server
+                  </button>
+                  <button class="icon-btn" aria-label="設定">⚙</button>
+                </div>
+                <div class="vf-hint">將可疑物置於框內,保持 30cm 以上距離</div>
+              </div>
+              <div class="capture-bar">
+                <button class="capture-side-btn">
+                  <span class="side-icon">🖼</span>
+                  <span>上傳</span>
+                </button>
+                <button class="shutter" aria-label="拍照分析"></button>
+                <button class="capture-side-btn">
+                  <span class="side-icon">📎</span>
+                  <span>樣本</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ========== 結果頁 · HIGH_RISK ========== -->
+        <div>
+          <div class="frame-label">② 結果頁 · HIGH_RISK</div>
+          <div class="phone">
+            <div class="phone-notch"></div>
+            <div class="result">
+              <div class="r-header">
+                <button class="r-back">←</button>
+                <div class="r-breadcrumb">擷取 · 分析 · <b>結果</b></div>
+                <button class="r-back">⋯</button>
+              </div>
+
+              <div class="r-hero">
+                <div class="r-hero-dot"></div>
+              </div>
+
+              <div class="risk-band high">
+                <div>
+                  <div class="risk-label">RISK LEVEL</div>
+                  <div class="risk-title">高風險 · HIGH RISK</div>
+                  <div class="risk-sub">polymer_disc_like · 盤狀可疑樣態</div>
+                </div>
+                <div class="confidence-ring">
+                  <svg width="62" height="62" viewBox="0 0 62 62">
+                    <circle cx="31" cy="31" r="26" fill="none" stroke="rgba(255,255,255,0.25)" stroke-width="6"/>
+                    <circle cx="31" cy="31" r="26" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round"
+                      stroke-dasharray="163.36" stroke-dashoffset="8.17"/>
+                  </svg>
+                  <div class="pct">95%</div>
+                </div>
+              </div>
+
+              <div class="card">
+                <div class="card-label">Evidence</div>
+                <div class="chips">
+                  <span class="chip"><span class="dot"></span>形狀</span>
+                  <span class="chip"><span class="dot"></span>材質</span>
+                  <span class="chip"><span class="dot"></span>環境脈絡</span>
+                </div>
+              </div>
+
+              <div class="card">
+                <div class="card-label">Recommended action</div>
+                <div class="action high">
+                  <div class="action-icon">!</div>
+                  <div class="action-text">偵測到高風險視覺樣態。<b>立即停止</b>、不要靠近或觸碰,從安全距離標記位置並通知受訓人員。</div>
+                </div>
+              </div>
+
+              <div class="card">
+                <div class="card-label">AI 說明</div>
+                <div class="explanation">圖像顯示具有明顯圓盤狀、多個結構化邊緣和組件的物品,其外觀特徵與訓練場景中的可疑目標高度相似。</div>
+              </div>
+
+              <p class="disclaimer">僅訓練模擬,非專業爆裂物判定,請遵循現場 SOP。</p>
+
+              <div class="cta-bar">
+                <button class="btn ghost">重新分析</button>
+                <button class="btn primary">存入報告</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ========== 結果頁 · CLEAR ========== -->
+        <div>
+          <div class="frame-label">③ 結果頁 · CLEAR</div>
+          <div class="phone">
+            <div class="phone-notch"></div>
+            <div class="result">
+              <div class="r-header">
+                <button class="r-back">←</button>
+                <div class="r-breadcrumb">擷取 · 分析 · <b>結果</b></div>
+                <button class="r-back">⋯</button>
+              </div>
+
+              <div class="r-hero" style="background: linear-gradient(135deg, #b6c79e 0%, #7b8f6a 100%);">
+              </div>
+
+              <div class="risk-band clear">
+                <div>
+                  <div class="risk-label">RISK LEVEL</div>
+                  <div class="risk-title">清楚 · CLEAR</div>
+                  <div class="risk-sub">無明顯可疑樣態</div>
+                </div>
+                <div class="confidence-ring">
+                  <svg width="62" height="62" viewBox="0 0 62 62">
+                    <circle cx="31" cy="31" r="26" fill="none" stroke="rgba(255,255,255,0.25)" stroke-width="6"/>
+                    <circle cx="31" cy="31" r="26" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round"
+                      stroke-dasharray="163.36" stroke-dashoffset="32.67"/>
+                  </svg>
+                  <div class="pct">80%</div>
+                </div>
+              </div>
+
+              <div class="card">
+                <div class="card-label">Evidence</div>
+                <div class="chips">
+                  <span class="chip" style="background:#e6f7ec; color:#0d8a3c;">無可疑形狀</span>
+                  <span class="chip" style="background:#e6f7ec; color:#0d8a3c;">背景一致</span>
+                </div>
+              </div>
+
+              <div class="card">
+                <div class="card-label">Recommended action</div>
+                <div class="action clear">
+                  <div class="action-icon">✓</div>
+                  <div class="action-text">未偵測到可疑視覺樣態。維持巡查節奏,留意環境變化即可。</div>
+                </div>
+              </div>
+
+              <div class="card">
+                <div class="card-label">AI 說明</div>
+                <div class="explanation">畫面內為自然地表與植被,未觀察到與訓練樣態相符的物體輪廓或材質線索。</div>
+              </div>
+
+              <p class="disclaimer">僅訓練模擬,非專業爆裂物判定,請遵循現場 SOP。</p>
+
+              <div class="cta-bar">
+                <button class="btn ghost">重新分析</button>
+                <button class="btn primary">存入報告</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div class="legend">
+        <span>🎨 <b>色彩:</b> Clear 綠 · Uncertain 琥珀 · Suspect 橘 · High 紅</span>
+        <span>🧭 <b>結構:</b> 沉浸相機 → 色帶 + 信心環 → Evidence chips → 建議動作 → AI 說明</span>
+        <span>🔒 <b>開發選項:</b> 推論模式 / endpoint / 測試 JSON 皆移入右上齒輪</span>
+      </div>
+    </main>
+  </body>
+</html>

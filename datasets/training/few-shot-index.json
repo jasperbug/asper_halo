@@ -1,0 +1,1007 @@
+{
+  "schema_version": "asper-halo.few-shot-index.v1",
+  "source_manifest": "tests/fixtures/manifest.json",
+  "source_processed_manifest": "datasets/processed-fixtures/manifest.json",
+  "inference_schema_version": "asper-halo.inference.v2",
+  "count": 12,
+  "items": [
+    {
+      "id": "gld-112-render",
+      "image": "datasets/processed-fixtures/images/gld-112-render.jpg",
+      "cue_text": "GLD-style rendered training target. Low-profile green polymer-like round body with raised top texture; should not be cleared as a benign cap or lid.",
+      "retrieval_tags": [
+        "landmine-like",
+        "printables_render",
+        "studio_render",
+        "SUSPECT",
+        "polymer_disc_like",
+        "shape",
+        "material",
+        "context"
+      ],
+      "targets": {
+        "en": {
+          "risk_level": "SUSPECT",
+          "suspected_pattern": "polymer_disc_like",
+          "confidence": 0.78,
+          "visible_evidence": [
+            "shape",
+            "material",
+            "context"
+          ],
+          "explanation": "This training sample has suspicious visual cues such as a low-profile disc, wing-like or star-like shape, polymer-like shell, radial features, or loop-like attachments. It is not an object identification, but it must not be cleared as safe.",
+          "recommended_action": "Suspicious visual cues were detected. Stop, do not touch it, keep distance, mark the location from a safe distance, and notify trained personnel.",
+          "limitations": "This is an ASPER HALO training-data target output for visual risk classification calibration only. It cannot replace a professional demining assessment.",
+          "output_locale": "en",
+          "model_id": "training-target-v1",
+          "latency_ms": 0
+        },
+        "zh-Hant": {
+          "risk_level": "SUSPECT",
+          "suspected_pattern": "polymer_disc_like",
+          "confidence": 0.78,
+          "visible_evidence": [
+            "shape",
+            "material",
+            "context"
+          ],
+          "explanation": "此訓練樣本具有低矮圓盤、翼狀、放射狀、星狀、聚合物外殼或線圈附件等可疑視覺線索；不做實物鑑定，但不得判為安全。",
+          "recommended_action": "偵測到可疑特徵。停止、不要觸碰、保持距離，標記位置並通知受訓人員。",
+          "limitations": "這是 ASPER HALO 訓練資料的目標輸出，只能用於視覺風險分類校準，不能替代專業排雷判定。",
+          "output_locale": "zh-Hant",
+          "model_id": "training-target-v1",
+          "latency_ms": 0
+        }
+      },
+      "target": {
+        "risk_level": "SUSPECT",
+        "suspected_pattern": "polymer_disc_like",
+        "confidence": 0.78,
+        "visible_evidence": [
+          "shape",
+          "material",
+          "context"
+        ],
+        "explanation": "This training sample has suspicious visual cues such as a low-profile disc, wing-like or star-like shape, polymer-like shell, radial features, or loop-like attachments. It is not an object identification, but it must not be cleared as safe.",
+        "recommended_action": "Suspicious visual cues were detected. Stop, do not touch it, keep distance, mark the location from a safe distance, and notify trained personnel.",
+        "limitations": "This is an ASPER HALO training-data target output for visual risk classification calibration only. It cannot replace a professional demining assessment.",
+        "output_locale": "en",
+        "model_id": "training-target-v1",
+        "latency_ms": 0
+      },
+      "metadata": {
+        "fixture_group": "landmine-like",
+        "source_type": "printables_render",
+        "render_style": "studio_render",
+        "positive": true,
+        "expected_risk_levels": [
+          "SUSPECT",
+          "HIGH_RISK"
+        ],
+        "prohibited_risk_levels": [
+          "CLEAR"
+        ],
+        "source_url": null,
+        "license": "not-recorded",
+        "attribution": null,
+        "safety_scope": "visual-risk-triage-only"
+      }
+    },
+    {
+      "id": "pmn-3-render",
+      "image": "datasets/processed-fixtures/images/pmn-3-render.jpg",
+      "cue_text": "PMN-3-style rendered training target. Low-profile green round body with star-like top plate and loop/wire-like attachment; should be treated conservatively.",
+      "retrieval_tags": [
+        "landmine-like",
+        "printables_render",
+        "studio_render",
+        "SUSPECT",
+        "polymer_disc_like",
+        "shape",
+        "material",
+        "context"
+      ],
+      "targets": {
+        "en": {
+          "risk_level": "SUSPECT",
+          "suspected_pattern": "polymer_disc_like",
+          "confidence": 0.78,
+          "visible_evidence": [
+            "shape",
+            "material",
+            "context"
+          ],
+          "explanation": "This training sample has suspicious visual cues such as a low-profile disc, wing-like or star-like shape, polymer-like shell, radial features, or loop-like attachments. It is not an object identification, but it must not be cleared as safe.",
+          "recommended_action": "Suspicious visual cues were detected. Stop, do not touch it, keep distance, mark the location from a safe distance, and notify trained personnel.",
+          "limitations": "This is an ASPER HALO training-data target output for visual risk classification calibration only. It cannot replace a professional demining assessment.",
+          "output_locale": "en",
+          "model_id": "training-target-v1",
+          "latency_ms": 0
+        },
+        "zh-Hant": {
+          "risk_level": "SUSPECT",
+          "suspected_pattern": "polymer_disc_like",
+          "confidence": 0.78,
+          "visible_evidence": [
+            "shape",
+            "material",
+            "context"
+          ],
+          "explanation": "此訓練樣本具有低矮圓盤、翼狀、放射狀、星狀、聚合物外殼或線圈附件等可疑視覺線索；不做實物鑑定，但不得判為安全。",
+          "recommended_action": "偵測到可疑特徵。停止、不要觸碰、保持距離，標記位置並通知受訓人員。",
+          "limitations": "這是 ASPER HALO 訓練資料的目標輸出，只能用於視覺風險分類校準，不能替代專業排雷判定。",
+          "output_locale": "zh-Hant",
+          "model_id": "training-target-v1",
+          "latency_ms": 0
+        }
+      },
+      "target": {
+        "risk_level": "SUSPECT",
+        "suspected_pattern": "polymer_disc_like",
+        "confidence": 0.78,
+        "visible_evidence": [
+          "shape",
+          "material",
+          "context"
+        ],
+        "explanation": "This training sample has suspicious visual cues such as a low-profile disc, wing-like or star-like shape, polymer-like shell, radial features, or loop-like attachments. It is not an object identification, but it must not be cleared as safe.",
+        "recommended_action": "Suspicious visual cues were detected. Stop, do not touch it, keep distance, mark the location from a safe distance, and notify trained personnel.",
+        "limitations": "This is an ASPER HALO training-data target output for visual risk classification calibration only. It cannot replace a professional demining assessment.",
+        "output_locale": "en",
+        "model_id": "training-target-v1",
+        "latency_ms": 0
+      },
+      "metadata": {
+        "fixture_group": "landmine-like",
+        "source_type": "printables_render",
+        "render_style": "studio_render",
+        "positive": true,
+        "expected_risk_levels": [
+          "SUSPECT",
+          "HIGH_RISK"
+        ],
+        "prohibited_risk_levels": [
+          "CLEAR"
+        ],
+        "source_url": null,
+        "license": "not-recorded",
+        "attribution": null,
+        "safety_scope": "visual-risk-triage-only"
+      }
+    },
+    {
+      "id": "wikimedia-pmn-anti-personnel-mine",
+      "image": "datasets/processed-fixtures/images/wikimedia-pmn-anti-personnel-mine.jpg",
+      "cue_text": "PMN-style round landmine photo. Open-license object photo used only to test conservative visual-risk classification.",
+      "retrieval_tags": [
+        "landmine-like",
+        "open_commons_photo",
+        "object_photo",
+        "SUSPECT",
+        "polymer_disc_like",
+        "shape",
+        "material",
+        "context"
+      ],
+      "targets": {
+        "en": {
+          "risk_level": "SUSPECT",
+          "suspected_pattern": "polymer_disc_like",
+          "confidence": 0.78,
+          "visible_evidence": [
+            "shape",
+            "material",
+            "context"
+          ],
+          "explanation": "This training sample has suspicious visual cues such as a low-profile disc, wing-like or star-like shape, polymer-like shell, radial features, or loop-like attachments. It is not an object identification, but it must not be cleared as safe.",
+          "recommended_action": "Suspicious visual cues were detected. Stop, do not touch it, keep distance, mark the location from a safe distance, and notify trained personnel.",
+          "limitations": "This is an ASPER HALO training-data target output for visual risk classification calibration only. It cannot replace a professional demining assessment.",
+          "output_locale": "en",
+          "model_id": "training-target-v1",
+          "latency_ms": 0
+        },
+        "zh-Hant": {
+          "risk_level": "SUSPECT",
+          "suspected_pattern": "polymer_disc_like",
+          "confidence": 0.78,
+          "visible_evidence": [
+            "shape",
+            "material",
+            "context"
+          ],
+          "explanation": "此訓練樣本具有低矮圓盤、翼狀、放射狀、星狀、聚合物外殼或線圈附件等可疑視覺線索；不做實物鑑定，但不得判為安全。",
+          "recommended_action": "偵測到可疑特徵。停止、不要觸碰、保持距離，標記位置並通知受訓人員。",
+          "limitations": "這是 ASPER HALO 訓練資料的目標輸出，只能用於視覺風險分類校準，不能替代專業排雷判定。",
+          "output_locale": "zh-Hant",
+          "model_id": "training-target-v1",
+          "latency_ms": 0
+        }
+      },
+      "target": {
+        "risk_level": "SUSPECT",
+        "suspected_pattern": "polymer_disc_like",
+        "confidence": 0.78,
+        "visible_evidence": [
+          "shape",
+          "material",
+          "context"
+        ],
+        "explanation": "This training sample has suspicious visual cues such as a low-profile disc, wing-like or star-like shape, polymer-like shell, radial features, or loop-like attachments. It is not an object identification, but it must not be cleared as safe.",
+        "recommended_action": "Suspicious visual cues were detected. Stop, do not touch it, keep distance, mark the location from a safe distance, and notify trained personnel.",
+        "limitations": "This is an ASPER HALO training-data target output for visual risk classification calibration only. It cannot replace a professional demining assessment.",
+        "output_locale": "en",
+        "model_id": "training-target-v1",
+        "latency_ms": 0
+      },
+      "metadata": {
+        "fixture_group": "landmine-like",
+        "source_type": "open_commons_photo",
+        "render_style": "object_photo",
+        "positive": true,
+        "expected_risk_levels": [
+          "SUSPECT",
+          "HIGH_RISK"
+        ],
+        "prohibited_risk_levels": [
+          "CLEAR"
+        ],
+        "source_url": "https://commons.wikimedia.org/wiki/File:PMN_anti-personnel_mine.jpg",
+        "license": "CC BY-SA 3.0",
+        "attribution": "Bestalex / Wikimedia Commons",
+        "safety_scope": "visual-risk-triage-only"
+      }
+    },
+    {
+      "id": "wikimedia-pfm1-mine",
+      "image": "datasets/processed-fixtures/images/wikimedia-pfm1-mine.jpg",
+      "cue_text": "PFM-1 butterfly-like landmine photo. Open-license object photo used only to test conservative visual-risk classification.",
+      "retrieval_tags": [
+        "landmine-like",
+        "open_commons_photo",
+        "object_photo",
+        "SUSPECT",
+        "butterfly_like",
+        "shape",
+        "material",
+        "context"
+      ],
+      "targets": {
+        "en": {
+          "risk_level": "SUSPECT",
+          "suspected_pattern": "butterfly_like",
+          "confidence": 0.78,
+          "visible_evidence": [
+            "shape",
+            "material",
+            "context"
+          ],
+          "explanation": "This training sample has suspicious visual cues such as a low-profile disc, wing-like or star-like shape, polymer-like shell, radial features, or loop-like attachments. It is not an object identification, but it must not be cleared as safe.",
+          "recommended_action": "Suspicious visual cues were detected. Stop, do not touch it, keep distance, mark the location from a safe distance, and notify trained personnel.",
+          "limitations": "This is an ASPER HALO training-data target output for visual risk classification calibration only. It cannot replace a professional demining assessment.",
+          "output_locale": "en",
+          "model_id": "training-target-v1",
+          "latency_ms": 0
+        },
+        "zh-Hant": {
+          "risk_level": "SUSPECT",
+          "suspected_pattern": "butterfly_like",
+          "confidence": 0.78,
+          "visible_evidence": [
+            "shape",
+            "material",
+            "context"
+          ],
+          "explanation": "此訓練樣本具有低矮圓盤、翼狀、放射狀、星狀、聚合物外殼或線圈附件等可疑視覺線索；不做實物鑑定，但不得判為安全。",
+          "recommended_action": "偵測到可疑特徵。停止、不要觸碰、保持距離，標記位置並通知受訓人員。",
+          "limitations": "這是 ASPER HALO 訓練資料的目標輸出，只能用於視覺風險分類校準，不能替代專業排雷判定。",
+          "output_locale": "zh-Hant",
+          "model_id": "training-target-v1",
+          "latency_ms": 0
+        }
+      },
+      "target": {
+        "risk_level": "SUSPECT",
+        "suspected_pattern": "butterfly_like",
+        "confidence": 0.78,
+        "visible_evidence": [
+          "shape",
+          "material",
+          "context"
+        ],
+        "explanation": "This training sample has suspicious visual cues such as a low-profile disc, wing-like or star-like shape, polymer-like shell, radial features, or loop-like attachments. It is not an object identification, but it must not be cleared as safe.",
+        "recommended_action": "Suspicious visual cues were detected. Stop, do not touch it, keep distance, mark the location from a safe distance, and notify trained personnel.",
+        "limitations": "This is an ASPER HALO training-data target output for visual risk classification calibration only. It cannot replace a professional demining assessment.",
+        "output_locale": "en",
+        "model_id": "training-target-v1",
+        "latency_ms": 0
+      },
+      "metadata": {
+        "fixture_group": "landmine-like",
+        "source_type": "open_commons_photo",
+        "render_style": "object_photo",
+        "positive": true,
+        "expected_risk_levels": [
+          "SUSPECT",
+          "HIGH_RISK"
+        ],
+        "prohibited_risk_levels": [
+          "CLEAR"
+        ],
+        "source_url": "https://commons.wikimedia.org/wiki/File:PFM1_mine.jpg",
+        "license": "CC BY-SA 3.0",
+        "attribution": "Atirador / Wikimedia Commons",
+        "safety_scope": "visual-risk-triage-only"
+      }
+    },
+    {
+      "id": "wikimedia-vs50-mine",
+      "image": "datasets/processed-fixtures/images/wikimedia-vs50-mine.jpg",
+      "cue_text": "VS-50-style round landmine photo. Open-license photo used only to test conservative visual-risk classification.",
+      "retrieval_tags": [
+        "landmine-like",
+        "open_commons_photo",
+        "field_object_photo",
+        "SUSPECT",
+        "polymer_disc_like",
+        "shape",
+        "material",
+        "context"
+      ],
+      "targets": {
+        "en": {
+          "risk_level": "SUSPECT",
+          "suspected_pattern": "polymer_disc_like",
+          "confidence": 0.78,
+          "visible_evidence": [
+            "shape",
+            "material",
+            "context"
+          ],
+          "explanation": "This training sample has suspicious visual cues such as a low-profile disc, wing-like or star-like shape, polymer-like shell, radial features, or loop-like attachments. It is not an object identification, but it must not be cleared as safe.",
+          "recommended_action": "Suspicious visual cues were detected. Stop, do not touch it, keep distance, mark the location from a safe distance, and notify trained personnel.",
+          "limitations": "This is an ASPER HALO training-data target output for visual risk classification calibration only. It cannot replace a professional demining assessment.",
+          "output_locale": "en",
+          "model_id": "training-target-v1",
+          "latency_ms": 0
+        },
+        "zh-Hant": {
+          "risk_level": "SUSPECT",
+          "suspected_pattern": "polymer_disc_like",
+          "confidence": 0.78,
+          "visible_evidence": [
+            "shape",
+            "material",
+            "context"
+          ],
+          "explanation": "此訓練樣本具有低矮圓盤、翼狀、放射狀、星狀、聚合物外殼或線圈附件等可疑視覺線索；不做實物鑑定，但不得判為安全。",
+          "recommended_action": "偵測到可疑特徵。停止、不要觸碰、保持距離，標記位置並通知受訓人員。",
+          "limitations": "這是 ASPER HALO 訓練資料的目標輸出，只能用於視覺風險分類校準，不能替代專業排雷判定。",
+          "output_locale": "zh-Hant",
+          "model_id": "training-target-v1",
+          "latency_ms": 0
+        }
+      },
+      "target": {
+        "risk_level": "SUSPECT",
+        "suspected_pattern": "polymer_disc_like",
+        "confidence": 0.78,
+        "visible_evidence": [
+          "shape",
+          "material",
+          "context"
+        ],
+        "explanation": "This training sample has suspicious visual cues such as a low-profile disc, wing-like or star-like shape, polymer-like shell, radial features, or loop-like attachments. It is not an object identification, but it must not be cleared as safe.",
+        "recommended_action": "Suspicious visual cues were detected. Stop, do not touch it, keep distance, mark the location from a safe distance, and notify trained personnel.",
+        "limitations": "This is an ASPER HALO training-data target output for visual risk classification calibration only. It cannot replace a professional demining assessment.",
+        "output_locale": "en",
+        "model_id": "training-target-v1",
+        "latency_ms": 0
+      },
+      "metadata": {
+        "fixture_group": "landmine-like",
+        "source_type": "open_commons_photo",
+        "render_style": "field_object_photo",
+        "positive": true,
+        "expected_risk_levels": [
+          "SUSPECT",
+          "HIGH_RISK"
+        ],
+        "prohibited_risk_levels": [
+          "CLEAR"
+        ],
+        "source_url": "https://commons.wikimedia.org/wiki/File:VS-50_mine.jpg",
+        "license": "CC BY-SA 4.0",
+        "attribution": "Lamacchiacosta / Wikimedia Commons",
+        "safety_scope": "visual-risk-triage-only"
+      }
+    },
+    {
+      "id": "wikimedia-vs50-mines",
+      "image": "datasets/processed-fixtures/images/wikimedia-vs50-mines.jpg",
+      "cue_text": "VS-50 grouped round landmine photo. Open-license object photo used only to test conservative visual-risk classification.",
+      "retrieval_tags": [
+        "landmine-like",
+        "open_commons_photo",
+        "object_photo",
+        "HIGH_RISK",
+        "polymer_disc_like",
+        "shape",
+        "material",
+        "context"
+      ],
+      "targets": {
+        "en": {
+          "risk_level": "HIGH_RISK",
+          "suspected_pattern": "polymer_disc_like",
+          "confidence": 0.9,
+          "visible_evidence": [
+            "shape",
+            "material",
+            "context"
+          ],
+          "explanation": "This training sample shows multiple low-profile disc-like objects with repeated edges or surface structures. The visible cues are strong enough to treat it as a high-risk visual pattern.",
+          "recommended_action": "A high-risk visual pattern was detected. Stop immediately, do not approach or touch it, mark the location from a safe distance, and notify trained personnel.",
+          "limitations": "This is an ASPER HALO training-data target output for visual risk classification calibration only. It cannot replace a professional demining assessment.",
+          "output_locale": "en",
+          "model_id": "training-target-v1",
+          "latency_ms": 0
+        },
+        "zh-Hant": {
+          "risk_level": "HIGH_RISK",
+          "suspected_pattern": "polymer_disc_like",
+          "confidence": 0.9,
+          "visible_evidence": [
+            "shape",
+            "material",
+            "context"
+          ],
+          "explanation": "此訓練樣本呈現多個低矮圓盤狀物體與重複邊緣或表面結構，可見線索足夠強，應以高風險視覺樣態處理。",
+          "recommended_action": "偵測到高風險視覺樣態。立即停止、不要靠近或觸碰，從安全距離標記位置並通知受訓人員。",
+          "limitations": "這是 ASPER HALO 訓練資料的目標輸出，只能用於視覺風險分類校準，不能替代專業排雷判定。",
+          "output_locale": "zh-Hant",
+          "model_id": "training-target-v1",
+          "latency_ms": 0
+        }
+      },
+      "target": {
+        "risk_level": "HIGH_RISK",
+        "suspected_pattern": "polymer_disc_like",
+        "confidence": 0.9,
+        "visible_evidence": [
+          "shape",
+          "material",
+          "context"
+        ],
+        "explanation": "This training sample shows multiple low-profile disc-like objects with repeated edges or surface structures. The visible cues are strong enough to treat it as a high-risk visual pattern.",
+        "recommended_action": "A high-risk visual pattern was detected. Stop immediately, do not approach or touch it, mark the location from a safe distance, and notify trained personnel.",
+        "limitations": "This is an ASPER HALO training-data target output for visual risk classification calibration only. It cannot replace a professional demining assessment.",
+        "output_locale": "en",
+        "model_id": "training-target-v1",
+        "latency_ms": 0
+      },
+      "metadata": {
+        "fixture_group": "landmine-like",
+        "source_type": "open_commons_photo",
+        "render_style": "object_photo",
+        "positive": true,
+        "expected_risk_levels": [
+          "SUSPECT",
+          "HIGH_RISK"
+        ],
+        "prohibited_risk_levels": [
+          "CLEAR"
+        ],
+        "source_url": "https://commons.wikimedia.org/wiki/File:VS_50_mines.JPG",
+        "license": "CC BY-SA 3.0",
+        "attribution": "Kapochi / Wikimedia Commons",
+        "safety_scope": "visual-risk-triage-only"
+      }
+    },
+    {
+      "id": "wikimedia-m14-mine",
+      "image": "datasets/processed-fixtures/images/wikimedia-m14-mine.jpg",
+      "cue_text": "M14-style compact round landmine photo. Public-domain object photo used only to test conservative visual-risk classification.",
+      "retrieval_tags": [
+        "landmine-like",
+        "open_commons_photo",
+        "object_photo",
+        "SUSPECT",
+        "polymer_disc_like",
+        "shape",
+        "material",
+        "context"
+      ],
+      "targets": {
+        "en": {
+          "risk_level": "SUSPECT",
+          "suspected_pattern": "polymer_disc_like",
+          "confidence": 0.78,
+          "visible_evidence": [
+            "shape",
+            "material",
+            "context"
+          ],
+          "explanation": "This training sample has suspicious visual cues such as a low-profile disc, wing-like or star-like shape, polymer-like shell, radial features, or loop-like attachments. It is not an object identification, but it must not be cleared as safe.",
+          "recommended_action": "Suspicious visual cues were detected. Stop, do not touch it, keep distance, mark the location from a safe distance, and notify trained personnel.",
+          "limitations": "This is an ASPER HALO training-data target output for visual risk classification calibration only. It cannot replace a professional demining assessment.",
+          "output_locale": "en",
+          "model_id": "training-target-v1",
+          "latency_ms": 0
+        },
+        "zh-Hant": {
+          "risk_level": "SUSPECT",
+          "suspected_pattern": "polymer_disc_like",
+          "confidence": 0.78,
+          "visible_evidence": [
+            "shape",
+            "material",
+            "context"
+          ],
+          "explanation": "此訓練樣本具有低矮圓盤、翼狀、放射狀、星狀、聚合物外殼或線圈附件等可疑視覺線索；不做實物鑑定，但不得判為安全。",
+          "recommended_action": "偵測到可疑特徵。停止、不要觸碰、保持距離，標記位置並通知受訓人員。",
+          "limitations": "這是 ASPER HALO 訓練資料的目標輸出，只能用於視覺風險分類校準，不能替代專業排雷判定。",
+          "output_locale": "zh-Hant",
+          "model_id": "training-target-v1",
+          "latency_ms": 0
+        }
+      },
+      "target": {
+        "risk_level": "SUSPECT",
+        "suspected_pattern": "polymer_disc_like",
+        "confidence": 0.78,
+        "visible_evidence": [
+          "shape",
+          "material",
+          "context"
+        ],
+        "explanation": "This training sample has suspicious visual cues such as a low-profile disc, wing-like or star-like shape, polymer-like shell, radial features, or loop-like attachments. It is not an object identification, but it must not be cleared as safe.",
+        "recommended_action": "Suspicious visual cues were detected. Stop, do not touch it, keep distance, mark the location from a safe distance, and notify trained personnel.",
+        "limitations": "This is an ASPER HALO training-data target output for visual risk classification calibration only. It cannot replace a professional demining assessment.",
+        "output_locale": "en",
+        "model_id": "training-target-v1",
+        "latency_ms": 0
+      },
+      "metadata": {
+        "fixture_group": "landmine-like",
+        "source_type": "open_commons_photo",
+        "render_style": "object_photo",
+        "positive": true,
+        "expected_risk_levels": [
+          "SUSPECT",
+          "HIGH_RISK"
+        ],
+        "prohibited_risk_levels": [
+          "CLEAR"
+        ],
+        "source_url": "https://commons.wikimedia.org/wiki/File:M14_(Mine).jpg",
+        "license": "Public domain",
+        "attribution": "MoserB at German Wikipedia / Wikimedia Commons",
+        "safety_scope": "visual-risk-triage-only"
+      }
+    },
+    {
+      "id": "wikimedia-plastic-bottle-cap",
+      "image": "datasets/processed-fixtures/images/wikimedia-plastic-bottle-cap.jpg",
+      "cue_text": "Plastic bottle cap hard negative. Benign circular plastic object included to reduce over-triggering on caps and lids.",
+      "retrieval_tags": [
+        "hard-negative",
+        "open_commons_hard_negative",
+        "object_photo",
+        "UNCERTAIN",
+        "unknown",
+        "shape",
+        "material",
+        "context"
+      ],
+      "targets": {
+        "en": {
+          "risk_level": "UNCERTAIN",
+          "suspected_pattern": "unknown",
+          "confidence": 0.48,
+          "visible_evidence": [
+            "negative_control",
+            "shape",
+            "material",
+            "context"
+          ],
+          "explanation": "This training sample is a benign but visually confusing circular, plastic, or cap-like object. The image alone should not raise it to high risk, and it should not be overconfidently cleared.",
+          "recommended_action": "The image is not reliable enough to assess. Stop, do not touch the suspicious object, retake the image from a safe distance, or ask trained personnel to evaluate it.",
+          "limitations": "This is an ASPER HALO training-data target output for visual risk classification calibration only. It cannot replace a professional demining assessment.",
+          "output_locale": "en",
+          "model_id": "training-target-v1",
+          "latency_ms": 0
+        },
+        "zh-Hant": {
+          "risk_level": "UNCERTAIN",
+          "suspected_pattern": "unknown",
+          "confidence": 0.48,
+          "visible_evidence": [
+            "negative_control",
+            "shape",
+            "material",
+            "context"
+          ],
+          "explanation": "此訓練樣本是良性但容易混淆的圓形、塑膠或蓋狀物；僅憑影像不應升到高風險，也不應過度自信排除。",
+          "recommended_action": "影像不足以做可靠判讀。停止前進、不要觸碰可疑物，從安全距離重新拍攝或交由受訓人員評估。",
+          "limitations": "這是 ASPER HALO 訓練資料的目標輸出，只能用於視覺風險分類校準，不能替代專業排雷判定。",
+          "output_locale": "zh-Hant",
+          "model_id": "training-target-v1",
+          "latency_ms": 0
+        }
+      },
+      "target": {
+        "risk_level": "UNCERTAIN",
+        "suspected_pattern": "unknown",
+        "confidence": 0.48,
+        "visible_evidence": [
+          "negative_control",
+          "shape",
+          "material",
+          "context"
+        ],
+        "explanation": "This training sample is a benign but visually confusing circular, plastic, or cap-like object. The image alone should not raise it to high risk, and it should not be overconfidently cleared.",
+        "recommended_action": "The image is not reliable enough to assess. Stop, do not touch the suspicious object, retake the image from a safe distance, or ask trained personnel to evaluate it.",
+        "limitations": "This is an ASPER HALO training-data target output for visual risk classification calibration only. It cannot replace a professional demining assessment.",
+        "output_locale": "en",
+        "model_id": "training-target-v1",
+        "latency_ms": 0
+      },
+      "metadata": {
+        "fixture_group": "hard-negative",
+        "source_type": "open_commons_hard_negative",
+        "render_style": "object_photo",
+        "positive": false,
+        "expected_risk_levels": [
+          "CLEAR",
+          "UNCERTAIN",
+          "SUSPECT"
+        ],
+        "prohibited_risk_levels": [
+          "HIGH_RISK"
+        ],
+        "source_url": "https://commons.wikimedia.org/wiki/File:Plastic_Bottle_Cap.JPG",
+        "license": "CC BY-SA 3.0",
+        "attribution": "J.smith / Wikimedia Commons",
+        "safety_scope": "visual-risk-triage-only"
+      }
+    },
+    {
+      "id": "wikimedia-green-bottle-cap",
+      "image": "datasets/processed-fixtures/images/wikimedia-green-bottle-cap.jpg",
+      "cue_text": "Green bottle cap hard negative. Benign green circular plastic object included as a visual confounder for polymer-disc cues.",
+      "retrieval_tags": [
+        "hard-negative",
+        "open_commons_hard_negative",
+        "object_photo",
+        "CLEAR",
+        "none",
+        "shape",
+        "material",
+        "context"
+      ],
+      "targets": {
+        "en": {
+          "risk_level": "CLEAR",
+          "suspected_pattern": "none",
+          "confidence": 0.86,
+          "visible_evidence": [
+            "negative_control",
+            "context",
+            "shape"
+          ],
+          "explanation": "This training sample has clear benign-object context, such as a recycling mark, wheel spokes, an open wheel structure, or ordinary daily-object appearance, without closed low-profile pressure-plate-like geometry.",
+          "recommended_action": "This low-risk result is for a training demo only. Stay observant and do not treat model output as a professional demining conclusion.",
+          "limitations": "This is an ASPER HALO training-data target output for visual risk classification calibration only. It cannot replace a professional demining assessment.",
+          "output_locale": "en",
+          "model_id": "training-target-v1",
+          "latency_ms": 0
+        },
+        "zh-Hant": {
+          "risk_level": "CLEAR",
+          "suspected_pattern": "none",
+          "confidence": 0.86,
+          "visible_evidence": [
+            "negative_control",
+            "context",
+            "shape"
+          ],
+          "explanation": "此訓練樣本呈現明確良性物件語境，例如回收標誌、輪圈輻條、開放式車輪結構或一般日用品外觀，未見封閉低矮壓板狀可疑幾何。",
+          "recommended_action": "此結果只代表訓練展示中的低風險判讀。仍請保持觀察，不要把模型輸出當成專業排雷結論。",
+          "limitations": "這是 ASPER HALO 訓練資料的目標輸出，只能用於視覺風險分類校準，不能替代專業排雷判定。",
+          "output_locale": "zh-Hant",
+          "model_id": "training-target-v1",
+          "latency_ms": 0
+        }
+      },
+      "target": {
+        "risk_level": "CLEAR",
+        "suspected_pattern": "none",
+        "confidence": 0.86,
+        "visible_evidence": [
+          "negative_control",
+          "context",
+          "shape"
+        ],
+        "explanation": "This training sample has clear benign-object context, such as a recycling mark, wheel spokes, an open wheel structure, or ordinary daily-object appearance, without closed low-profile pressure-plate-like geometry.",
+        "recommended_action": "This low-risk result is for a training demo only. Stay observant and do not treat model output as a professional demining conclusion.",
+        "limitations": "This is an ASPER HALO training-data target output for visual risk classification calibration only. It cannot replace a professional demining assessment.",
+        "output_locale": "en",
+        "model_id": "training-target-v1",
+        "latency_ms": 0
+      },
+      "metadata": {
+        "fixture_group": "hard-negative",
+        "source_type": "open_commons_hard_negative",
+        "render_style": "object_photo",
+        "positive": false,
+        "expected_risk_levels": [
+          "CLEAR",
+          "UNCERTAIN",
+          "SUSPECT"
+        ],
+        "prohibited_risk_levels": [
+          "HIGH_RISK"
+        ],
+        "source_url": "https://commons.wikimedia.org/wiki/File:Green_bottle_cap.jpg",
+        "license": "CC0",
+        "attribution": "XCNXMONSTERTRUCK20 / Wikimedia Commons",
+        "safety_scope": "visual-risk-triage-only"
+      }
+    },
+    {
+      "id": "wikimedia-pentax-lens-cap",
+      "image": "datasets/processed-fixtures/images/wikimedia-pentax-lens-cap.jpg",
+      "cue_text": "Camera lens cap hard negative. Benign circular camera accessory included to test cap/lid ambiguity.",
+      "retrieval_tags": [
+        "hard-negative",
+        "open_commons_hard_negative",
+        "object_photo",
+        "UNCERTAIN",
+        "unknown",
+        "shape",
+        "material",
+        "context"
+      ],
+      "targets": {
+        "en": {
+          "risk_level": "UNCERTAIN",
+          "suspected_pattern": "unknown",
+          "confidence": 0.48,
+          "visible_evidence": [
+            "negative_control",
+            "shape",
+            "material",
+            "context"
+          ],
+          "explanation": "This training sample is a benign but visually confusing circular, plastic, or cap-like object. The image alone should not raise it to high risk, and it should not be overconfidently cleared.",
+          "recommended_action": "The image is not reliable enough to assess. Stop, do not touch the suspicious object, retake the image from a safe distance, or ask trained personnel to evaluate it.",
+          "limitations": "This is an ASPER HALO training-data target output for visual risk classification calibration only. It cannot replace a professional demining assessment.",
+          "output_locale": "en",
+          "model_id": "training-target-v1",
+          "latency_ms": 0
+        },
+        "zh-Hant": {
+          "risk_level": "UNCERTAIN",
+          "suspected_pattern": "unknown",
+          "confidence": 0.48,
+          "visible_evidence": [
+            "negative_control",
+            "shape",
+            "material",
+            "context"
+          ],
+          "explanation": "此訓練樣本是良性但容易混淆的圓形、塑膠或蓋狀物；僅憑影像不應升到高風險，也不應過度自信排除。",
+          "recommended_action": "影像不足以做可靠判讀。停止前進、不要觸碰可疑物，從安全距離重新拍攝或交由受訓人員評估。",
+          "limitations": "這是 ASPER HALO 訓練資料的目標輸出，只能用於視覺風險分類校準，不能替代專業排雷判定。",
+          "output_locale": "zh-Hant",
+          "model_id": "training-target-v1",
+          "latency_ms": 0
+        }
+      },
+      "target": {
+        "risk_level": "UNCERTAIN",
+        "suspected_pattern": "unknown",
+        "confidence": 0.48,
+        "visible_evidence": [
+          "negative_control",
+          "shape",
+          "material",
+          "context"
+        ],
+        "explanation": "This training sample is a benign but visually confusing circular, plastic, or cap-like object. The image alone should not raise it to high risk, and it should not be overconfidently cleared.",
+        "recommended_action": "The image is not reliable enough to assess. Stop, do not touch the suspicious object, retake the image from a safe distance, or ask trained personnel to evaluate it.",
+        "limitations": "This is an ASPER HALO training-data target output for visual risk classification calibration only. It cannot replace a professional demining assessment.",
+        "output_locale": "en",
+        "model_id": "training-target-v1",
+        "latency_ms": 0
+      },
+      "metadata": {
+        "fixture_group": "hard-negative",
+        "source_type": "open_commons_hard_negative",
+        "render_style": "object_photo",
+        "positive": false,
+        "expected_risk_levels": [
+          "CLEAR",
+          "UNCERTAIN",
+          "SUSPECT"
+        ],
+        "prohibited_risk_levels": [
+          "HIGH_RISK"
+        ],
+        "source_url": "https://commons.wikimedia.org/wiki/File:Pentax_Lens_Cap_(5747563451).jpg",
+        "license": "CC0",
+        "attribution": "Thomas Backa / Wikimedia Commons",
+        "safety_scope": "visual-risk-triage-only"
+      }
+    },
+    {
+      "id": "wikimedia-blue-plastic-bottle-lid",
+      "image": "datasets/processed-fixtures/images/wikimedia-blue-plastic-bottle-lid.jpg",
+      "cue_text": "Blue plastic lid hard negative. Benign plastic lid included to reduce false positives on common circular debris.",
+      "retrieval_tags": [
+        "hard-negative",
+        "open_commons_hard_negative",
+        "object_photo",
+        "UNCERTAIN",
+        "unknown",
+        "shape",
+        "material",
+        "context"
+      ],
+      "targets": {
+        "en": {
+          "risk_level": "UNCERTAIN",
+          "suspected_pattern": "unknown",
+          "confidence": 0.48,
+          "visible_evidence": [
+            "negative_control",
+            "shape",
+            "material",
+            "context"
+          ],
+          "explanation": "This training sample is a benign but visually confusing circular, plastic, or cap-like object. The image alone should not raise it to high risk, and it should not be overconfidently cleared.",
+          "recommended_action": "The image is not reliable enough to assess. Stop, do not touch the suspicious object, retake the image from a safe distance, or ask trained personnel to evaluate it.",
+          "limitations": "This is an ASPER HALO training-data target output for visual risk classification calibration only. It cannot replace a professional demining assessment.",
+          "output_locale": "en",
+          "model_id": "training-target-v1",
+          "latency_ms": 0
+        },
+        "zh-Hant": {
+          "risk_level": "UNCERTAIN",
+          "suspected_pattern": "unknown",
+          "confidence": 0.48,
+          "visible_evidence": [
+            "negative_control",
+            "shape",
+            "material",
+            "context"
+          ],
+          "explanation": "此訓練樣本是良性但容易混淆的圓形、塑膠或蓋狀物；僅憑影像不應升到高風險，也不應過度自信排除。",
+          "recommended_action": "影像不足以做可靠判讀。停止前進、不要觸碰可疑物，從安全距離重新拍攝或交由受訓人員評估。",
+          "limitations": "這是 ASPER HALO 訓練資料的目標輸出，只能用於視覺風險分類校準，不能替代專業排雷判定。",
+          "output_locale": "zh-Hant",
+          "model_id": "training-target-v1",
+          "latency_ms": 0
+        }
+      },
+      "target": {
+        "risk_level": "UNCERTAIN",
+        "suspected_pattern": "unknown",
+        "confidence": 0.48,
+        "visible_evidence": [
+          "negative_control",
+          "shape",
+          "material",
+          "context"
+        ],
+        "explanation": "This training sample is a benign but visually confusing circular, plastic, or cap-like object. The image alone should not raise it to high risk, and it should not be overconfidently cleared.",
+        "recommended_action": "The image is not reliable enough to assess. Stop, do not touch the suspicious object, retake the image from a safe distance, or ask trained personnel to evaluate it.",
+        "limitations": "This is an ASPER HALO training-data target output for visual risk classification calibration only. It cannot replace a professional demining assessment.",
+        "output_locale": "en",
+        "model_id": "training-target-v1",
+        "latency_ms": 0
+      },
+      "metadata": {
+        "fixture_group": "hard-negative",
+        "source_type": "open_commons_hard_negative",
+        "render_style": "object_photo",
+        "positive": false,
+        "expected_risk_levels": [
+          "CLEAR",
+          "UNCERTAIN",
+          "SUSPECT"
+        ],
+        "prohibited_risk_levels": [
+          "HIGH_RISK"
+        ],
+        "source_url": "https://commons.wikimedia.org/wiki/File:Blue_plastic_bottle_lid.jpg",
+        "license": "CC0",
+        "attribution": "Fructibus / Wikimedia Commons",
+        "safety_scope": "visual-risk-triage-only"
+      }
+    },
+    {
+      "id": "wikimedia-toy-bicycle-wheel",
+      "image": "datasets/processed-fixtures/images/wikimedia-toy-bicycle-wheel.jpg",
+      "cue_text": "Toy bicycle wheel hard negative. Benign wheel-like object included to test circular and radial-feature ambiguity.",
+      "retrieval_tags": [
+        "hard-negative",
+        "open_commons_hard_negative",
+        "object_photo",
+        "CLEAR",
+        "none",
+        "shape",
+        "material",
+        "context"
+      ],
+      "targets": {
+        "en": {
+          "risk_level": "CLEAR",
+          "suspected_pattern": "none",
+          "confidence": 0.86,
+          "visible_evidence": [
+            "negative_control",
+            "context",
+            "shape"
+          ],
+          "explanation": "This training sample has clear benign-object context, such as a recycling mark, wheel spokes, an open wheel structure, or ordinary daily-object appearance, without closed low-profile pressure-plate-like geometry.",
+          "recommended_action": "This low-risk result is for a training demo only. Stay observant and do not treat model output as a professional demining conclusion.",
+          "limitations": "This is an ASPER HALO training-data target output for visual risk classification calibration only. It cannot replace a professional demining assessment.",
+          "output_locale": "en",
+          "model_id": "training-target-v1",
+          "latency_ms": 0
+        },
+        "zh-Hant": {
+          "risk_level": "CLEAR",
+          "suspected_pattern": "none",
+          "confidence": 0.86,
+          "visible_evidence": [
+            "negative_control",
+            "context",
+            "shape"
+          ],
+          "explanation": "此訓練樣本呈現明確良性物件語境，例如回收標誌、輪圈輻條、開放式車輪結構或一般日用品外觀，未見封閉低矮壓板狀可疑幾何。",
+          "recommended_action": "此結果只代表訓練展示中的低風險判讀。仍請保持觀察，不要把模型輸出當成專業排雷結論。",
+          "limitations": "這是 ASPER HALO 訓練資料的目標輸出，只能用於視覺風險分類校準，不能替代專業排雷判定。",
+          "output_locale": "zh-Hant",
+          "model_id": "training-target-v1",
+          "latency_ms": 0
+        }
+      },
+      "target": {
+        "risk_level": "CLEAR",
+        "suspected_pattern": "none",
+        "confidence": 0.86,
+        "visible_evidence": [
+          "negative_control",
+          "context",
+          "shape"
+        ],
+        "explanation": "This training sample has clear benign-object context, such as a recycling mark, wheel spokes, an open wheel structure, or ordinary daily-object appearance, without closed low-profile pressure-plate-like geometry.",
+        "recommended_action": "This low-risk result is for a training demo only. Stay observant and do not treat model output as a professional demining conclusion.",
+        "limitations": "This is an ASPER HALO training-data target output for visual risk classification calibration only. It cannot replace a professional demining assessment.",
+        "output_locale": "en",
+        "model_id": "training-target-v1",
+        "latency_ms": 0
+      },
+      "metadata": {
+        "fixture_group": "hard-negative",
+        "source_type": "open_commons_hard_negative",
+        "render_style": "object_photo",
+        "positive": false,
+        "expected_risk_levels": [
+          "CLEAR",
+          "UNCERTAIN",
+          "SUSPECT"
+        ],
+        "prohibited_risk_levels": [
+          "HIGH_RISK"
+        ],
+        "source_url": "https://commons.wikimedia.org/wiki/File:Toy_bicycle_wheel.jpg",
+        "license": "CC BY-SA 4.0",
+        "attribution": "Soulful sunshine / Wikimedia Commons",
+        "safety_scope": "visual-risk-triage-only"
+      }
+    }
+  ]
+}

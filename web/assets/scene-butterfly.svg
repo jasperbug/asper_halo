@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" role="img" aria-label="Abstract wing-like suspicious training scene">
+  <rect width="960" height="600" fill="#9ebc87"/>
+  <path d="M0 338c138-52 258-36 402 0 188 48 312 28 558-38v300H0z" fill="#65745e"/>
+  <path d="M0 454c180-34 334 8 504 34 144 22 274 12 456-34v146H0z" fill="#475848"/>
+  <g transform="translate(510 392) rotate(-11)">
+    <path d="M-130 12c42-82 108-118 172-78 12 76-46 114-172 78z" fill="#5fc0a7" stroke="#173b35" stroke-width="8"/>
+    <path d="M-8-54c76-34 146 0 190 84-124 28-188 0-190-84z" fill="#4a9f91" stroke="#173b35" stroke-width="8"/>
+    <ellipse cx="5" cy="-6" rx="18" ry="62" fill="#31463f"/>
+  </g>
+  <g stroke="#e2dec0" stroke-width="6" stroke-linecap="round" opacity=".72">
+    <path d="M122 438l50-30"/>
+    <path d="M270 500l66-22"/>
+    <path d="M762 372l76-42"/>
+  </g>
+</svg>

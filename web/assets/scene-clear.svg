@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" role="img" aria-label="Clear training ground scene">
+  <rect width="960" height="600" fill="#a8bf8f"/>
+  <path d="M0 350c130-34 238-20 360 14 160 44 318 20 600-42v278H0z" fill="#6f7c6d"/>
+  <path d="M0 434c138-18 320 4 468 34 176 36 300 34 492-14v146H0z" fill="#4f5f4f"/>
+  <g opacity=".42" fill="#2f3a31">
+    <ellipse cx="148" cy="414" rx="48" ry="14"/>
+    <ellipse cx="780" cy="390" rx="70" ry="18"/>
+    <ellipse cx="498" cy="502" rx="58" ry="16"/>
+  </g>
+  <g stroke="#e4e0c3" stroke-width="5" stroke-linecap="round" opacity=".72">
+    <path d="M112 486l42-26"/>
+    <path d="M220 392l28 18"/>
+    <path d="M692 466l58 28"/>
+    <path d="M842 358l38-22"/>
+  </g>
+</svg>

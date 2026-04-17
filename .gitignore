@@ -1,0 +1,14 @@
+.DS_Store
+node_modules/
+dist/
+.vite/
+.gradle/
+build/
+android/.gradle/
+android/build/
+android/app/build/
+local.properties
+*.iml
+
+# Claude Code local settings (may contain personal preferences / paths)
+.claude/settings.local.json

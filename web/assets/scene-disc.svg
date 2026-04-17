@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" role="img" aria-label="Abstract low disc suspicious training scene">
+  <rect width="960" height="600" fill="#b2b88d"/>
+  <path d="M0 318c156-34 292-18 434 26 176 54 312 30 526-30v286H0z" fill="#6d785d"/>
+  <path d="M0 470c162-28 306-12 478 20 190 34 330 20 482-32v142H0z" fill="#4e604b"/>
+  <g transform="translate(602 402) rotate(4)">
+    <ellipse cx="0" cy="22" rx="118" ry="34" fill="#202421" opacity=".25"/>
+    <ellipse cx="0" cy="0" rx="104" ry="40" fill="#7b8076" stroke="#1d2420" stroke-width="9"/>
+    <ellipse cx="-10" cy="-6" rx="54" ry="17" fill="#a6ada2" opacity=".62"/>
+  </g>
+  <g stroke="#e1dbc0" stroke-width="5" stroke-linecap="round" opacity=".72">
+    <path d="M118 390l60-34"/>
+    <path d="M318 444l92-38"/>
+    <path d="M790 510l70-24"/>
+  </g>
+</svg>
